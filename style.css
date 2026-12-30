@@ -1,0 +1,284 @@
+/*
+  Une page de cahier : la ligne rouge sépare la marge (dates, outils) du contenu.
+  Le quadrillage Séyès n'apparaît que sous la note écrite à la main.
+*/
+
+@font-face { font-family: "Fira Sans"; src: url("fonts/FiraSans-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Fira Sans"; src: url("fonts/FiraSans-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Fira Sans Condensed"; src: url("fonts/FiraSansCondensed-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Playwrite FR Moderne"; src: url("fonts/PlaywriteFRModerne.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  --papier: #ffffff;
+  --encre: #1d2b6b;
+  --texte: #222842;
+  --discret: #59607c;
+  --trait: #d5d8ea;
+  --ligne: #a3a6da;
+  --interligne: #d9e6f6;
+  --rouge: #d63f5b;
+  --rouge-fonce: #a6203c;
+
+  /* Un surligneur par champ de la fiche */
+  --client: #ffe45c;
+  --commune: #aef0a0;
+  --activite: #ffc0da;
+  --effectif: #a6e3ff;
+  --pertes: #ffc18a;
+  --besoin: #d8c7ff;
+
+  --marge: 212px;
+  --retrait: 48px;
+  --largeur: 1200px;
+  --carreau: 48px;
+
+  /* Position de la ligne rouge : la page est centrée sur les grands écrans */
+  --ligne-rouge: max(var(--marge), calc(50% - var(--largeur) / 2 + var(--marge)));
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--texte);
+  font: 400 18px/1.55 "Fira Sans", system-ui, sans-serif;
+}
+
+/* ---------- La page et sa marge ---------- */
+
+.cahier { position: relative; }
+
+.cahier::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--ligne-rouge) - 1px);
+  width: 2px;
+  background: var(--rouge);
+  pointer-events: none;
+}
+
+.rang {
+  display: grid;
+  grid-template-columns: var(--ligne-rouge) minmax(0, calc(var(--largeur) - var(--marge) - 24px)) minmax(24px, 1fr);
+}
+
+.marge {
+  margin: 0;
+  padding: 0 20px;
+  text-align: right;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--texte);
+}
+
+.marge span { color: var(--discret); }
+
+.corps { padding-left: var(--retrait); }
+.corps > p { max-width: 38em; margin: 0 0 16px; text-wrap: pretty; }
+
+section.rang, footer.rang, .parcours { padding-top: 88px; }
+section.rang > .marge { padding-top: 15px; }
+.rang.suite { padding-top: 28px; }
+
+/* ---------- Textes ---------- */
+
+h1, h2, h3 { color: var(--encre); font-family: "Fira Sans Condensed", "Fira Sans", sans-serif; font-weight: 800; margin: 0; }
+h1 { font-size: clamp(44px, 7.2vw, 84px); line-height: .96; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: clamp(34px, 4vw, 46px); line-height: 1.05; }
+h3 { font-size: 22px; line-height: 1.2; }
+
+.accroche { font-size: clamp(20px, 2.1vw, 25px); line-height: 1.4; }
+.promesse { font-size: clamp(20px, 1.9vw, 23px); line-height: 1.35; color: var(--encre); font-weight: 600; }
+.corps > .accroche { max-width: 31em; margin: 18px 0 26px; text-wrap: balance; }
+.corps > .promesse { margin: 6px 0 14px; }
+
+strong { font-weight: 600; color: var(--encre); }
+sup { font-size: .7em; line-height: 0; }
+
+a { color: var(--encre); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { color: var(--rouge-fonce); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--rouge); outline-offset: 3px; border-radius: 2px; }
+
+.liens a { display: inline-block; margin-right: 24px; padding: 4px 0; font-weight: 600; }
+
+/* ---------- En-tête ---------- */
+
+.entete { padding-top: 60px; }
+.entete .marge { padding-top: 34px; }
+.entete + main > #kopilot { padding-top: 68px; }
+
+.actions { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 0; padding: 0; }
+.actions a { font-weight: 600; }
+
+.bouton { display: inline-block; padding: 11px 20px; border: 2px solid var(--encre); border-radius: 3px; background: var(--encre); color: #fff; text-decoration: none; }
+.bouton.second { background: transparent; color: var(--encre); }
+.bouton:hover { background: var(--rouge-fonce); border-color: var(--rouge-fonce); color: #fff; }
+
+/* ---------- La note et sa fiche ---------- */
+
+.page-reglee {
+  position: relative;
+  margin-top: 20px;
+  padding: var(--carreau) 0 calc(var(--carreau) * 1.5);
+}
+
+.page-reglee::before, .page-reglee::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  background:
+    repeating-linear-gradient(var(--sens), var(--ligne) 0 1px, transparent 1px var(--carreau)),
+    repeating-linear-gradient(180deg, transparent 0 calc(var(--carreau) - 1px), var(--ligne) calc(var(--carreau) - 1px) var(--carreau)),
+    repeating-linear-gradient(180deg, transparent 0 calc(var(--carreau) / 4 - 1px), var(--interligne) calc(var(--carreau) / 4 - 1px) calc(var(--carreau) / 4)),
+    var(--papier);
+}
+
+.page-reglee::before { --sens: 270deg; left: 0; width: var(--ligne-rouge); }
+.page-reglee::after { --sens: 90deg; left: var(--ligne-rouge); right: 0; }
+
+.demo { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; }
+
+.feuille { position: relative; min-height: calc(var(--carreau) * 6); }
+
+.ecriture, .feuille textarea, .remarque {
+  font-family: "Playwrite FR Moderne", cursive;
+  font-size: calc(var(--carreau) / 2);
+  line-height: var(--carreau);
+}
+
+.ecriture, .feuille textarea {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: calc(var(--carreau) * .25) 0 0;
+  border: 0;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  letter-spacing: normal;
+  color: #23348c;
+}
+
+.feuille textarea {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--rouge-fonce);
+  resize: none;
+  overflow: hidden;
+  outline-offset: 10px;
+}
+
+.feuille textarea::selection { background: rgb(29 43 107 / .22); color: transparent; }
+
+mark { color: inherit; background: linear-gradient(var(--teinte), var(--teinte)) no-repeat 0 50% / 100% 100%; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.ecriture mark { background-size: 100% 62%; background-position: 0 58%; mix-blend-mode: multiply; }
+
+.client { --teinte: var(--client); }
+.commune { --teinte: var(--commune); }
+.activite { --teinte: var(--activite); }
+.effectif { --teinte: var(--effectif); }
+.pertes { --teinte: var(--pertes); }
+.besoin { --teinte: var(--besoin); }
+
+.remarque { padding-top: calc(var(--carreau) * .25); color: var(--rouge-fonce); line-height: var(--carreau); font-size: calc(var(--carreau) / 2); }
+.remarque[hidden] { display: block; visibility: hidden; }
+
+.fiche { background: var(--papier); border: 1px solid var(--ligne); border-radius: 3px; padding: 18px 20px 16px; }
+.fiche dl { margin: 10px 0 0; }
+.fiche dl > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); padding: 7px 0; border-top: 1px solid var(--trait); }
+.fiche dt { color: var(--discret); font-size: 16px; }
+.fiche dd { margin: 0; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.fiche dd mark { padding: 1px 5px; margin-left: -5px; }
+.fiche .absent { font-weight: 400; color: var(--discret); }
+.bilan { margin: 0; padding: 10px 0 0; border-top: 1px solid var(--trait); font-size: 16px; line-height: 1.4; text-wrap: balance; }
+.bilan.alerte { color: var(--rouge-fonce); font-weight: 600; }
+
+.autre { margin: 14px 0 0; padding: 9px 14px; width: 100%; border: 2px solid var(--encre); border-radius: 3px; background: transparent; color: var(--encre); font: 600 16px/1.3 "Fira Sans", sans-serif; cursor: pointer; }
+.autre:hover { background: var(--encre); color: #fff; }
+
+.avec-js { display: none; }
+.js .avec-js { display: inline; }
+
+/* Au premier affichage, les surligneurs passent sur la note dans l'ordre de lecture. */
+@media (prefers-reduced-motion: no-preference) {
+  .premier .ecriture mark { animation: surligner .38s ease-out both; animation-delay: calc(.35s + var(--rang-mot) * .2s); }
+  .premier .fiche dl mark { animation: surligner .38s ease-out both; animation-delay: calc(.5s + var(--rang-mot) * .2s); }
+  @keyframes surligner { from { background-size: 0 62%; } }
+}
+
+/* ---------- FonScribe ---------- */
+
+figure { margin: 26px 0; }
+
+.correction p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 20px; margin: 0; font-size: clamp(30px, 4.6vw, 50px); line-height: 1.32; color: var(--encre); }
+.correction .etat { width: 64px; font-size: 16px; color: var(--discret); }
+.correction .tape { color: var(--discret); }
+.correction ins { color: var(--rouge-fonce); text-decoration: none; font-weight: 600; }
+.correction figcaption { margin: 4px 0 0 84px; color: var(--discret); }
+
+.mesures figcaption { max-width: 34em; margin-bottom: 10px; font-weight: 600; color: var(--encre); }
+.mesures table { width: 100%; max-width: 720px; border-collapse: collapse; font-size: 16px; }
+.mesures th { width: 250px; padding: 5px 16px 5px 0; text-align: left; font-weight: 400; }
+.mesures td { padding: 5px 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mesures i { display: inline-block; vertical-align: -3px; height: 18px; width: calc((100% - 70px) * var(--v) / 100); margin-right: 10px; background: #b9bfdc; border-radius: 0 3px 3px 0; }
+.mesures .fort th, .mesures .fort td { font-weight: 600; color: var(--encre); }
+.mesures .fort i { background: var(--encre); }
+
+/* ---------- Tableau d'essai et image ---------- */
+
+.essai { width: 100%; max-width: 720px; margin: 22px 0 18px; border-collapse: collapse; font-size: 16px; }
+.essai caption { text-align: left; padding-bottom: 8px; font-weight: 600; color: var(--encre); }
+.essai th, .essai td { padding: 9px 16px 9px 0; text-align: left; vertical-align: top; border-top: 1px solid var(--trait); font-weight: 400; }
+.essai thead th { color: var(--discret); }
+.essai strong { font-size: 18px; }
+
+img { display: block; max-width: 100%; height: auto; }
+#maturitylens figure { margin: 22px 0 18px; }
+#maturitylens img { width: 720px; border: 1px solid var(--trait); }
+#maturitylens figcaption { margin-top: 8px; font-size: 16px; color: var(--discret); }
+
+/* ---------- Parcours et contact ---------- */
+
+.parcours h2 { margin-bottom: 14px; }
+.parcours .marge { padding-top: 2px; }
+.parcours .corps p { margin-bottom: 22px; }
+
+footer.rang { padding-bottom: 110px; }
+
+/* ---------- Tablette et téléphone ---------- */
+
+@media (max-width: 1040px) {
+  :root { --marge: 164px; --retrait: 32px; --carreau: 44px; }
+  .marge { padding: 0 14px 0 16px; }
+  .demo { grid-template-columns: minmax(0, 1fr); gap: var(--carreau); }
+  .feuille { min-height: calc(var(--carreau) * 5); }
+  .fiche { max-width: 460px; }
+}
+
+@media (max-width: 720px) {
+  :root { --marge: 18px; --retrait: 18px; --carreau: 36px; }
+  body { font-size: 17px; }
+  .rang { grid-template-columns: minmax(0, 1fr); padding-right: 18px; padding-left: var(--marge); }
+  .marge, section.rang > .marge, .entete .marge, .parcours .marge { padding: 0 0 6px var(--retrait); text-align: left; }
+  .marge:empty, .remarque { display: none; }
+  .entete { padding-top: 40px; }
+  section.rang, footer.rang, .parcours { padding-top: 64px; }
+  .rang.suite { padding-top: 24px; }
+  .page-reglee { margin-top: 12px; }
+  .parcours .marge { padding-bottom: 0; color: var(--discret); }
+  .correction p { display: block; }
+  .correction .etat { display: block; line-height: 1.6; }
+  .correction figcaption { margin-left: 0; }
+  .essai th, .essai td { padding-right: 10px; }
+  .mesures th { display: block; width: auto; padding: 8px 0 0; }
+  .mesures td { display: block; padding: 0; }
+  footer.rang { padding-bottom: 72px; }
+}

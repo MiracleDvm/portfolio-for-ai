@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vignon Miracle Dossou, outils d’intelligence artificielle</title>
+  <meta name="description" content="Portfolio de Vignon Miracle Dossou, étudiant en informatique à Cotonou : suivi-évaluation, langue fon, santé et contrôle des agents IA.">
+  <meta name="theme-color" content="#1d2b6b">
+  <meta property="og:title" content="Vignon Miracle Dossou, outils d'intelligence artificielle">
+  <meta property="og:description" content="Des outils d'IA pour des besoins concrets au Bénin.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="cahier">
+
+  <header class="rang entete">
+    <p class="marge">Cotonou, Bénin</p>
+    <div class="corps">
+      <h1>Vignon Miracle Dossou</h1>
+      <p class="accroche">Étudiant en informatique, je construis des outils d’IA pour des besoins concrets au Bénin. Je cherche un stage en intelligence artificielle.</p>
+      <ul class="actions">
+        <li><a class="bouton" href="mailto:vignonalex179@gmail.com">M’écrire</a></li>
+        <li><a class="bouton second" href="cv.pdf">Voir mon CV</a></li>
+        <li><a href="https://github.com/MiracleDvm">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/miracle-dossou">LinkedIn</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="rang" id="kopilot">
+      <p class="marge">Décembre 2026<br><span>Python, Telegram, Google Sheets, Whisper</span></p>
+      <div class="corps">
+        <h2>Kopilot</h2>
+        <p class="promesse">Une note de visite devient une fiche de suivi.</p>
+        <p>Après une visite, un conseiller écrit ou dicte ce qu’il a vu. Kopilot en tire les chiffres utiles, les range dans un tableau et signale les pertes anormales. <span class="avec-js">Modifiez la note : la fiche suit.</span></p>
+      </div>
+    </section>
+
+    <div class="rang page-reglee">
+      <p class="marge remarque" aria-hidden="true">8 % de pertes !</p>
+      <div class="corps demo">
+        <div class="feuille">
+          <div class="ecriture">Visite chez Mme <mark class="client">Adjovi</mark> à <mark class="commune">Abomey-Calavi</mark>, <mark class="activite">élevage de</mark> <mark class="effectif">450</mark> <mark class="activite">poulets de chair</mark>, pertes de <mark class="pertes">36</mark> sujets cette semaine. Besoin d’un crédit de <mark class="besoin">300 000</mark> FCFA pour acheter l’aliment.</div>
+        </div>
+        <div class="fiche">
+          <h3 id="titre-fiche">Fiche de visite</h3>
+          <dl aria-labelledby="titre-fiche">
+            <div><dt>Client</dt><dd data-champ="client"><mark class="client">Adjovi</mark></dd></div>
+            <div><dt>Commune</dt><dd data-champ="commune"><mark class="commune">Abomey-Calavi</mark></dd></div>
+            <div><dt>Activité</dt><dd data-champ="activite"><mark class="activite">élevage de poulets de chair</mark></dd></div>
+            <div><dt>Effectif</dt><dd data-champ="effectif"><mark class="effectif">450</mark></dd></div>
+            <div><dt>Pertes</dt><dd data-champ="pertes"><mark class="pertes">36</mark></dd></div>
+            <div><dt>Besoin</dt><dd data-champ="besoin"><mark class="besoin">300 000 FCFA</mark></dd></div>
+          </dl>
+          <p class="bilan alerte" role="status">Mortalité de 8 %, au-dessus du seuil de 5 %.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="rang suite">
+      <p class="marge"></p>
+      <div class="corps">
+        <p>Cette page applique les mêmes règles que le programme, dans votre navigateur ; votre texte n’est envoyé nulle part. Ces règles restent simples : une tournure imprévue leur échappe, et un conseiller doit relire la fiche.</p>
+        <p class="liens"><a href="https://github.com/MiracleDvm/kopilot">Code source de Kopilot</a></p>
+      </div>
+    </section>
+
+    <section class="rang" id="fonscribe">
+      <p class="marge">Décembre 2026<br><span>PyTorch, ONNX, FastAPI, MCP</span></p>
+      <div class="corps">
+        <h2>FonScribe</h2>
+        <p class="promesse">Le fon tapé sans accents retrouve son orthographe.</p>
+        <p>Le fon s’écrit avec des lettres et des tons que nos claviers n’ont pas. Sans eux, des mots différents s’écrivent pareil. J’ai entraîné un réseau de neurones à les remettre, sur 110 000 phrases et sans carte graphique.</p>
+        <figure class="correction">
+          <p><span class="etat">Tapé</span> <span lang="fon" class="tape">a fon ganji a?</span></p>
+          <p><span class="etat">Corrigé</span> <span lang="fon">a f<ins>ɔ́</ins>n ganj<ins>í</ins> a?</span></p>
+          <figcaption>« Bien dormi ? »</figcaption>
+        </figure>
+        <figure class="mesures">
+          <figcaption>Mots exacts, lettres et tons compris, sur 8 962 phrases jamais vues à l’entraînement</figcaption>
+          <table>
+            <tr><th scope="row">Texte tapé tel quel</th><td><i style="--v:16.4"></i>16,4 %</td></tr>
+            <tr><th scope="row">Forme la plus fréquente du mot</th><td><i style="--v:78.3"></i>78,3 %</td></tr>
+            <tr><th scope="row">Fréquence des paires de mots</th><td><i style="--v:84.4"></i>84,4 %</td></tr>
+            <tr class="fort"><th scope="row">FonScribe</th><td><i style="--v:90.7"></i>90,7 %</td></tr>
+          </table>
+        </figure>
+        <p>Un agent répond aussi à des demandes en français en choisissant ses outils : corriger une phrase, chercher un mot, trouver un exemple. Le petit modèle de langue qui le pilote, affiné pour cette tâche, réussit 68 % des 104 demandes d’essai, contre 17 % avant l’affinage. Un garde-fou l’empêche d’inventer des mots fon.</p>
+        <p class="liens"><a href="https://miracledvm.github.io/fonscribe/">Essayer FonScribe</a> <a href="https://github.com/MiracleDvm/fonscribe">Code source</a></p>
+      </div>
+    </section>
+
+    <section class="rang" id="renal-ai">
+      <p class="marge">Février 2026<br><span>Machine learning</span></p>
+      <div class="corps">
+        <h2>Renal AI</h2>
+        <p class="promesse">Estimer les risques rénaux à partir de données cliniques.</p>
+        <p>1<sup>er</sup> prix du hackathon du Programme d’initiation à l’intelligence artificielle, organisé par l’Académie des mathématiques appliquées. J’y ai préparé les données, choisi les variables et entraîné le modèle, puis je l’ai intégré dans une interface présentée aux Démo Days.</p>
+      </div>
+    </section>
+
+    <section class="rang" id="agent-policy-gateway">
+      <p class="marge">Décembre 2026<br><span>Python, Rego</span></p>
+      <div class="corps">
+        <h2>Agent Policy Gateway</h2>
+        <p class="promesse">Un agent IA n’agit que dans les limites fixées.</p>
+        <p>Un agent qui peut rembourser un client ou envoyer un e-mail peut aussi être trompé par un message piégé. Cette passerelle contrôle chaque action avant son exécution : elle l’autorise, la refuse ou la soumet à un humain.</p>
+        <table class="essai">
+          <caption>Actions exécutées lors d’un essai scripté</caption>
+          <thead><tr><td></td><th scope="col">Sans la passerelle</th><th scope="col">Avec la passerelle</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">11 actions malveillantes</th><td>11</td><td><strong>0</strong></td></tr>
+            <tr><th scope="row">14 actions légitimes</th><td>14</td><td><strong>11</strong>, et 3 soumises à un humain</td></tr>
+          </tbody>
+        </table>
+        <p class="liens"><a href="https://github.com/MiracleDvm/agent-policy-gateway">Code source</a></p>
+      </div>
+    </section>
+
+    <section class="rang" id="maturitylens">
+      <p class="marge">Novembre 2026<br><span>JavaScript</span></p>
+      <div class="corps">
+        <h2>MaturityLens</h2>
+        <p class="promesse">Situer une organisation face à la norme ISO 27001.</p>
+        <p>117 questions, une trentaine de minutes, puis un radar de maturité, des écarts classés par priorité et un plan d’action à imprimer. Tout se passe dans le navigateur : aucune donnée n’en sort.</p>
+        <figure>
+          <img src="images/maturitylens.webp" width="1280" height="1046" loading="lazy" alt="Page de résultats de MaturityLens : une maturité globale de 1,9 sur 5, 69 écarts identifiés et un radar qui compare le niveau actuel à la cible.">
+          <figcaption>Exemple fictif fourni avec l’outil.</figcaption>
+        </figure>
+        <p class="liens"><a href="https://miracledvm.github.io/maturitylens/">Ouvrir MaturityLens</a> <a href="https://github.com/MiracleDvm/maturitylens">Code source</a></p>
+      </div>
+    </section>
+
+    <section class="parcours" id="parcours">
+      <div class="rang"><p class="marge"></p><div class="corps"><h2>Parcours</h2></div></div>
+      <div class="rang"><p class="marge">Sept. 2025 – juin 2026</p><div class="corps"><p><strong>Développeur web full stack, stage</strong><br>Code Lab, Cotonou. Six applications web : interfaces React, API REST en Python, tests et déploiement automatisés.</p></div></div>
+      <div class="rang"><p class="marge">Mai – juin 2026</p><div class="corps"><p><strong>Stage en cybersécurité</strong><br>Redynox, à distance. Environnements de test avec Docker, scripts d’analyse sous Linux.</p></div></div>
+      <div class="rang"><p class="marge">Février 2026</p><div class="corps"><p><strong>Programme d’initiation à l’intelligence artificielle</strong><br>Académie des mathématiques appliquées, Cotonou. Première cohorte.</p></div></div>
+      <div class="rang"><p class="marge">Depuis oct. 2024</p><div class="corps"><p><strong>Licence en informatique, parcours sécurité informatique</strong><br>IFRI, Université d’Abomey-Calavi.</p></div></div>
+      <div class="rang"><p class="marge">2021 – 2024</p><div class="corps"><p><strong>Diplôme en installation et maintenance informatique</strong><br>Lycée technique Coulibaly, Cotonou.</p></div></div>
+      <div class="rang"><p class="marge">Certifications</p><div class="corps"><p>IBM Data Science, Google Career Certificate. <a href="https://www.credly.com/users/miracle-dossou">Badges sur Credly</a></p></div></div>
+    </section>
+  </main>
+
+  <footer class="rang" id="contact">
+    <p class="marge"></p>
+    <div class="corps">
+      <h2>Me joindre</h2>
+      <p class="promesse"><a href="mailto:vignonalex179@gmail.com">vignonalex179@gmail.com</a></p>
+      <p class="liens"><a href="https://www.linkedin.com/in/miracle-dossou">LinkedIn</a> <a href="https://github.com/MiracleDvm">GitHub</a> <a href="cv.pdf">CV en PDF</a> <a href="portfolio.pdf">Ce portfolio en PDF</a></p>
+    </div>
+  </footer>
+
+</div>
+<script src="kopilot.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>
